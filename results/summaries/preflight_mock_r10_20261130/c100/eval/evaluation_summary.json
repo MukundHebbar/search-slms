@@ -1,0 +1,94 @@
+{
+  "LLM": "mock/model",
+  "Accuracy (%)": 43.75,
+  "Recall (%)": 0.0,
+  "avg_tool_stats": {
+    "search": 31.25
+  },
+  "Calibration Error (%)": 0.0,
+  "Retriever": "change me when submitting",
+  "Link": "change me when submitting",
+  "Evaluation Date": "2026-11-30",
+  "per_query_metrics": [
+    {
+      "query_id": "9013",
+      "correct": false,
+      "recall": 0.0
+    },
+    {
+      "query_id": "9007",
+      "correct": true,
+      "recall": 0.0
+    },
+    {
+      "query_id": "9003",
+      "correct": false,
+      "recall": 0.0
+    },
+    {
+      "query_id": "9002",
+      "correct": false,
+      "recall": 0.0
+    },
+    {
+      "query_id": "9016",
+      "correct": false,
+      "recall": 0.0
+    },
+    {
+      "query_id": "9012",
+      "correct": true,
+      "recall": 0.0
+    },
+    {
+      "query_id": "9004",
+      "correct": false,
+      "recall": 0.0
+    },
+    {
+      "query_id": "9014",
+      "correct": true,
+      "recall": 0.0
+    },
+    {
+      "query_id": "9010",
+      "correct": false,
+      "recall": 0.0
+    },
+    {
+      "query_id": "9008",
+      "correct": true,
+      "recall": 0.0
+    },
+    {
+      "query_id": "9015",
+      "correct": true,
+      "recall": 0.0
+    },
+    {
+      "query_id": "9011",
+      "correct": false,
+      "recall": 0.0
+    },
+    {
+      "query_id": "9009",
+      "correct": false,
+      "recall": 0.0
+    },
+    {
+      "query_id": "9005",
+      "correct": true,
+      "recall": 0.0
+    },
+    {
+      "query_id": "9001",
+      "correct": false,
+      "recall": 0.0
+    },
+    {
+      "query_id": "9006",
+      "correct": true,
+      "recall": 0.0
+    }
+  ]
+}

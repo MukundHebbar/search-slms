@@ -1,0 +1,186 @@
+{
+  "model": "mock/model",
+  "run_id": "mock/c7",
+  "max_llm_calls": 7,
+  "planned": 3,
+  "finished": 3,
+  "missing": [],
+  "status_counts": {
+    "incomplete": 2,
+    "completed": 1
+  },
+  "end_reasons": {
+    "call_cap": 2,
+    "final_answer": 1
+  },
+  "completion_rate": 0.3333333333333333,
+  "infra_retries": 0,
+  "driver_wall_s": 4.030515670776367,
+  "answer_wall_s": 0.6394565105438232,
+  "questions_per_min": 281.48904113419644,
+  "question_latency_s": {
+    "n": 3,
+    "mean": 0.4735955397288005,
+    "p50": 0.5836300849914551,
+    "p90": 0.6108349800109864,
+    "p95": 0.6142355918884277,
+    "max": 0.6176362037658691,
+    "min": 0.21952033042907715,
+    "sum": 1.4207866191864014
+  },
+  "llm_calls_per_question": {
+    "n": 3,
+    "mean": 5.666666666666667,
+    "p50": 7.0,
+    "p90": 7.0,
+    "p95": 7.0,
+    "max": 7,
+    "min": 3,
+    "sum": 17
+  },
+  "searches_per_question": {
+    "n": 3,
+    "mean": 5.333333333333333,
+    "p50": 7.0,
+    "p90": 7.0,
+    "p95": 7.0,
+    "max": 7,
+    "min": 2,
+    "sum": 16
+  },
+  "get_documents_per_question": {
+    "n": 3,
+    "mean": 0.0,
+    "p50": 0.0,
+    "p90": 0.0,
+    "p95": 0.0,
+    "max": 0,
+    "min": 0,
+    "sum": 0
+  },
+  "prompt_tokens_per_question": {
+    "n": 3,
+    "mean": 36683.333333333336,
+    "p50": 51028.0,
+    "p90": 51029.6,
+    "p95": 51029.8,
+    "max": 51030,
+    "min": 7992,
+    "sum": 110050
+  },
+  "completion_tokens_per_question": {
+    "n": 3,
+    "mean": 1547.0,
+    "p50": 1911.0,
+    "p90": 1911.0,
+    "p95": 1911.0,
+    "max": 1911,
+    "min": 819,
+    "sum": 4641
+  },
+  "cached_prompt_tokens_per_question": {
+    "n": 3,
+    "mean": 0.0,
+    "p50": 0.0,
+    "p90": 0.0,
+    "p95": 0.0,
+    "max": 0,
+    "min": 0,
+    "sum": 0
+  },
+  "max_prompt_tokens_per_question": {
+    "n": 3,
+    "mean": 11145.333333333334,
+    "p50": 14228.0,
+    "p90": 14229.6,
+    "p95": 14229.8,
+    "max": 14230,
+    "min": 4978,
+    "sum": 33436
+  },
+  "questions_hitting_call_limit": 2,
+  "questions_with_history_truncation": 0,
+  "questions_losing_full_question": 0,
+  "force_answer_tokens": 0,
+  "questions_forced": 0,
+  "forced_outcomes": {},
+  "unfixed_writer_differs": 0,
+  "writer_check_mismatch": 0,
+  "totals": {
+    "llm_calls": 17,
+    "tool_calls": 16,
+    "prompt_tokens": 110050,
+    "completion_tokens": 4641,
+    "cached_prompt_tokens": 0
+  },
+  "call_latency_s": {
+    "n": 17,
+    "mean": 0.05258926223306095,
+    "p50": 0.05295515060424805,
+    "p90": 0.06390342712402344,
+    "p95": 0.06501240730285644,
+    "max": 0.06785416603088379,
+    "min": 0.036876678466796875,
+    "sum": 0.8940174579620361
+  },
+  "call_ttft_s": {
+    "n": 17,
+    "mean": 0.043856396394617414,
+    "p50": 0.04427814483642578,
+    "p90": 0.05266275405883789,
+    "p95": 0.05535345077514648,
+    "max": 0.0587925910949707,
+    "min": 0.03263974189758301,
+    "sum": 0.7455587387084961
+  },
+  "call_decode_tok_per_s": {
+    "n": 17,
+    "mean": 42618.06214370634,
+    "p50": 35936.50917992656,
+    "p90": 65354.144267184805,
+    "p95": 78457.67653695936,
+    "max": 125347.01609195402,
+    "min": 11639.238366301408,
+    "sum": 724507.0564430078
+  },
+  "call_prompt_tokens": {
+    "n": 17,
+    "mean": 6473.529411764706,
+    "p50": 4978.0,
+    "p90": 12841.400000000001,
+    "p95": 14228.4,
+    "max": 14230,
+    "min": 350,
+    "sum": 110050
+  },
+  "call_completion_tokens": {
+    "n": 17,
+    "mean": 273.0,
+    "p50": 273.0,
+    "p90": 273.0,
+    "p95": 273.0,
+    "max": 273,
+    "min": 273,
+    "sum": 4641
+  },
+  "call_finish_reasons": {
+    "stop": 17
+  },
+  "call_errors": 0,
+  "tool_latency_s": {
+    "n": 16,
+    "mean": 0.00954359769821167,
+    "p50": 0.007686018943786621,
+    "p90": 0.014337420463562012,
+    "p95": 0.020221948623657227,
+    "max": 0.030748367309570312,
+    "min": 0.0051805973052978516,
+    "sum": 0.15269756317138672
+  },
+  "tool_errors": 0,
+  "completions_over_time_s": [
+    2.612492322921753,
+    2.952348470687866,
+    3.0081748962402344
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "model": "mock/model",
+  "run_id": "mock/c7",
+  "max_llm_calls": 7,
+  "planned": 3,
+  "finished": 3,
+  "missing": [],
+  "status_counts": {
+    "incomplete": 2,
+    "completed": 1
+  },
+  "end_reasons": {
+    "call_cap": 2,
+    "final_answer": 1
+  },
+  "completion_rate": 0.3333333333333333,
+  "infra_retries": 0,
+  "driver_wall_s": 4.064568996429443,
+  "answer_wall_s": 0.6917643547058105,
+  "questions_per_min": 260.2042137261457,
+  "question_latency_s": {
+    "n": 3,
+    "mean": 0.5177991390228271,
+    "p50": 0.6178972721099854,
+    "p90": 0.6515493869781495,
+    "p95": 0.6557559013366699,
+    "max": 0.6599624156951904,
+    "min": 0.27553772926330566,
+    "sum": 1.5533974170684814
+  },
+  "llm_calls_per_question": {
+    "n": 3,
+    "mean": 5.666666666666667,
+    "p50": 7.0,
+    "p90": 7.0,
+    "p95": 7.0,
+    "max": 7,
+    "min": 3,
+    "sum": 17
+  },
+  "searches_per_question": {
+    "n": 3,
+    "mean": 5.333333333333333,
+    "p50": 7.0,
+    "p90": 7.0,
+    "p95": 7.0,
+    "max": 7,
+    "min": 2,
+    "sum": 16
+  },
+  "prompt_tokens_per_question": {
+    "n": 3,
+    "mean": 36683.333333333336,
+    "p50": 51028.0,
+    "p90": 51029.6,
+    "p95": 51029.8,
+    "max": 51030,
+    "min": 7992,
+    "sum": 110050
+  },
+  "completion_tokens_per_question": {
+    "n": 3,
+    "mean": 1547.0,
+    "p50": 1911.0,
+    "p90": 1911.0,
+    "p95": 1911.0,
+    "max": 1911,
+    "min": 819,
+    "sum": 4641
+  },
+  "cached_prompt_tokens_per_question": {
+    "n": 3,
+    "mean": 0.0,
+    "p50": 0.0,
+    "p90": 0.0,
+    "p95": 0.0,
+    "max": 0,
+    "min": 0,
+    "sum": 0
+  },
+  "max_prompt_tokens_per_question": {
+    "n": 3,
+    "mean": 11145.333333333334,
+    "p50": 14228.0,
+    "p90": 14229.6,
+    "p95": 14229.8,
+    "max": 14230,
+    "min": 4978,
+    "sum": 33436
+  },
+  "questions_hitting_call_limit": 2,
+  "questions_with_history_truncation": 0,
+  "questions_losing_full_question": 0,
+  "force_answer_tokens": 0,
+  "questions_forced": 0,
+  "forced_outcomes": {},
+  "unfixed_writer_differs": 0,
+  "writer_check_mismatch": 0,
+  "totals": {
+    "llm_calls": 17,
+    "tool_calls": 16,
+    "prompt_tokens": 110050,
+    "completion_tokens": 4641,
+    "cached_prompt_tokens": 0
+  },
+  "call_latency_s": {
+    "n": 17,
+    "mean": 0.05276887557085823,
+    "p50": 0.053741455078125,
+    "p90": 0.061160945892333986,
+    "p95": 0.06140756607055664,
+    "max": 0.06147050857543945,
+    "min": 0.036403656005859375,
+    "sum": 0.8970708847045898
+  },
+  "call_ttft_s": {
+    "n": 17,
+    "mean": 0.044899730121388155,
+    "p50": 0.04639911651611328,
+    "p90": 0.052415990829467775,
+    "p95": 0.053826618194580074,
+    "max": 0.05718088150024414,
+    "min": 0.032112836837768555,
+    "sum": 0.7632954120635986
+  },
+  "call_decode_tok_per_s": {
+    "n": 17,
+    "mean": 44119.3701110587,
+    "p50": 35073.51340092505,
+    "p90": 64136.64524578325,
+    "p95": 76641.27343654662,
+    "max": 123882.39662447257,
+    "min": 14335.641034629542,
+    "sum": 750029.2918879979
+  },
+  "call_prompt_tokens": {
+    "n": 17,
+    "mean": 6473.529411764706,
+    "p50": 4978.0,
+    "p90": 12841.400000000001,
+    "p95": 14228.4,
+    "max": 14230,
+    "min": 350,
+    "sum": 110050
+  },
+  "call_completion_tokens": {
+    "n": 17,
+    "mean": 273.0,
+    "p50": 273.0,
+    "p90": 273.0,
+    "p95": 273.0,
+    "max": 273,
+    "min": 273,
+    "sum": 4641
+  },
+  "call_finish_reasons": {
+    "stop": 17
+  },
+  "call_errors": 0,
+  "tool_latency_s": {
+    "n": 16,
+    "mean": 0.009295925498008728,
+    "p50": 0.008523106575012207,
+    "p90": 0.014447927474975586,
+    "p95": 0.016828060150146484,
+    "max": 0.019338607788085938,
+    "min": 0.005425930023193359,
+    "sum": 0.14873480796813965
+  },
+  "tool_errors": 0,
+  "completions_over_time_s": [
+    2.67547345161438,
+    2.985750913619995,
+    3.0596179962158203
+  ]
+}

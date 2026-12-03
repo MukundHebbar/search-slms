@@ -1,0 +1,8 @@
+host: node09  job: 78389  model: Qwen/Qwen3.5-9B  run: bcp_u100_s42_as1  cond: single_agent  mode: single_agent  offset: 0  limit: 0  agent: ArcticSwarm 5f364e2 + patches
+index, name, driver_version, memory.total [MiB]
+0, NVIDIA L40S, 575.57.08, 46068 MiB
+1, NVIDIA L40S, 575.57.08, 46068 MiB
+CPU(s):                                  64
+Model name:                              Intel(R) Xeon(R) Gold 6326 CPU @ 2.90GHz
+               total        used        free      shared  buff/cache   available
+Mem:             503          22         130           3         350         473

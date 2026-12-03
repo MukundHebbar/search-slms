@@ -1,0 +1,9 @@
+# Full results (search/bcp/sync.sh pull) quote benchmark questions and answers: never committed.
+# Only results/summaries/ (search/bcp/sync.sh summaries) is tracked.
+/results/*
+!/results/summaries/
+__pycache__/
+*.pyc
+.venv*/
+.ipynb_checkpoints/
+.DS_Store

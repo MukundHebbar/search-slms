@@ -1,0 +1,19 @@
+{
+  "ids_commit": "d60fff4e7bcdea50ddccf8fc6e037e768ced65dd",
+  "tevatron_commit": "ed813dec48e6a146f35425b01fc33f9ee0f3aa78",
+  "model": "Qwen/Qwen3.5-4B",
+  "servers": "8000 8001 8002 8003",
+  "args": {
+    "concurrency": 56,
+    "workers": 7,
+    "per_worker": 8
+  },
+  "conv_tokens": 50000,
+  "gpu0_vllm_util": "0.55",
+  "agent_log": "/scratch/mukund.hebbar/mas_slms/ideepsearch/agent_logs/bcp_u100_s42_ids1_qwen3.5-4b_c500_m4.log",
+  "agent": "i-DeepSearch observation-masking",
+  "max_llm_calls": 500,
+  "force_archive_after_turns": 4,
+  "max_tokens_per_call": 8192,
+  "tool_result_chars_in_context": 12000
+}

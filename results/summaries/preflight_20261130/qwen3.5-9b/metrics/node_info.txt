@@ -1,0 +1,9 @@
+host: node08  job: 76897  model: Qwen/Qwen3.5-9B  run: preflight_20261130  limit: 3  concurrency: 100
+index, name, driver_version, memory.total [MiB]
+0, NVIDIA L40S, 570.211.01, 46068 MiB
+1, NVIDIA L40S, 570.211.01, 46068 MiB
+2, NVIDIA L40S, 570.211.01, 46068 MiB
+CPU(s):                                  64
+Model name:                              Intel(R) Xeon(R) Gold 6326 CPU @ 2.90GHz
+               total        used        free      shared  buff/cache   available
+Mem:             503           3         319           0         180         496

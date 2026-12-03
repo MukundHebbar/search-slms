@@ -1,0 +1,193 @@
+{
+  "model": "mock/model",
+  "run_id": "mock/cF",
+  "max_llm_calls": 100,
+  "planned": 4,
+  "finished": 4,
+  "missing": [],
+  "status_counts": {
+    "completed": 2,
+    "incomplete": 2
+  },
+  "end_reasons": {
+    "forced_answer": 1,
+    "final_answer": 1,
+    "forced_no_answer": 2
+  },
+  "completion_rate": 0.5,
+  "infra_retries": 0,
+  "driver_wall_s": 4.303600072860718,
+  "answer_wall_s": 0.8092119693756104,
+  "questions_per_min": 296.5848369558652,
+  "question_latency_s": {
+    "n": 4,
+    "mean": 0.6099610328674316,
+    "p50": 0.6983517408370972,
+    "p90": 0.7776550054550171,
+    "p95": 0.7786104083061218,
+    "max": 0.7795658111572266,
+    "min": 0.26357483863830566,
+    "sum": 2.4398441314697266
+  },
+  "llm_calls_per_question": {
+    "n": 4,
+    "mean": 6.0,
+    "p50": 7.0,
+    "p90": 7.0,
+    "p95": 7.0,
+    "max": 7,
+    "min": 3,
+    "sum": 24
+  },
+  "searches_per_question": {
+    "n": 4,
+    "mean": 5.0,
+    "p50": 6.0,
+    "p90": 6.0,
+    "p95": 6.0,
+    "max": 6,
+    "min": 2,
+    "sum": 20
+  },
+  "get_documents_per_question": {
+    "n": 4,
+    "mean": 0.0,
+    "p50": 0.0,
+    "p90": 0.0,
+    "p95": 0.0,
+    "max": 0,
+    "min": 0,
+    "sum": 0
+  },
+  "prompt_tokens_per_question": {
+    "n": 4,
+    "mean": 38835.5,
+    "p50": 49116.5,
+    "p90": 49118.7,
+    "p95": 49118.85,
+    "max": 49119,
+    "min": 7990,
+    "sum": 155342
+  },
+  "completion_tokens_per_question": {
+    "n": 4,
+    "mean": 1748.75,
+    "p50": 1912.0,
+    "p90": 2220.3,
+    "p95": 2286.15,
+    "max": 2352,
+    "min": 819,
+    "sum": 6995
+  },
+  "cached_prompt_tokens_per_question": {
+    "n": 4,
+    "mean": 0.0,
+    "p50": 0.0,
+    "p90": 0.0,
+    "p95": 0.0,
+    "max": 0,
+    "min": 0,
+    "sum": 0
+  },
+  "max_prompt_tokens_per_question": {
+    "n": 4,
+    "mean": 10478.5,
+    "p50": 12312.0,
+    "p90": 12312.7,
+    "p95": 12312.85,
+    "max": 12313,
+    "min": 4977,
+    "sum": 41914
+  },
+  "questions_hitting_call_limit": 0,
+  "questions_with_history_truncation": 0,
+  "questions_losing_full_question": 0,
+  "force_answer_tokens": 12000,
+  "questions_forced": 3,
+  "forced_outcomes": {
+    "answer": 1,
+    "output_truncated": 1,
+    "tool_call": 1
+  },
+  "unfixed_writer_differs": 0,
+  "writer_check_mismatch": 0,
+  "totals": {
+    "llm_calls": 24,
+    "tool_calls": 20,
+    "prompt_tokens": 155342,
+    "completion_tokens": 6995,
+    "cached_prompt_tokens": 0
+  },
+  "call_latency_s": {
+    "n": 24,
+    "mean": 0.06364330649375916,
+    "p50": 0.06233870983123779,
+    "p90": 0.08297700881958008,
+    "p95": 0.09460741281509401,
+    "max": 0.0979454517364502,
+    "min": 0.037465572357177734,
+    "sum": 1.5274393558502197
+  },
+  "call_ttft_s": {
+    "n": 24,
+    "mean": 0.054165015618006386,
+    "p50": 0.05247831344604492,
+    "p90": 0.06875975131988525,
+    "p95": 0.07506185770034791,
+    "max": 0.08400177955627441,
+    "min": 0.030705690383911133,
+    "sum": 1.2999603748321533
+  },
+  "call_decode_tok_per_s": {
+    "n": 24,
+    "mean": 49025.482276375806,
+    "p50": 35300.62352086248,
+    "p90": 77553.45899125721,
+    "p95": 134383.28657212225,
+    "max": 212675.51857355126,
+    "min": 8957.490686922578,
+    "sum": 1176611.5746330195
+  },
+  "call_prompt_tokens": {
+    "n": 24,
+    "mean": 6472.583333333333,
+    "p50": 6134.0,
+    "p90": 12194.1,
+    "p95": 12312.0,
+    "max": 12313,
+    "min": 350,
+    "sum": 155342
+  },
+  "call_completion_tokens": {
+    "n": 24,
+    "mean": 291.4583333333333,
+    "p50": 273.0,
+    "p90": 273.0,
+    "p95": 274.7,
+    "max": 714,
+    "min": 273,
+    "sum": 6995
+  },
+  "call_finish_reasons": {
+    "stop": 23,
+    "length": 1
+  },
+  "call_errors": 0,
+  "tool_latency_s": {
+    "n": 20,
+    "mean": 0.014353179931640625,
+    "p50": 0.012013554573059082,
+    "p90": 0.024241232872009282,
+    "p95": 0.027194499969482422,
+    "max": 0.02748894691467285,
+    "min": 0.0052869319915771484,
+    "sum": 0.2870635986328125
+  },
+  "tool_errors": 0,
+  "completions_over_time_s": [
+    2.735447406768799,
+    3.136324167251587,
+    3.2807281017303467,
+    3.2810845375061035
+  ]
+}

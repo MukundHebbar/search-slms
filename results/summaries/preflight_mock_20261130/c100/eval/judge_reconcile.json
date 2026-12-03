@@ -1,0 +1,19 @@
+{
+  "eval_dir": "/home/mukund.hebbar/mas_slms/results/preflight_mock_20261130/evals/results/preflight_mock_20261130/c100/trajectories",
+  "failures_by_round": [
+    [
+      "run_9005",
+      "run_9006",
+      "run_9007",
+      "run_9008",
+      "run_9012",
+      "run_9014",
+      "run_9015"
+    ],
+    [
+      "run_9006"
+    ],
+    []
+  ],
+  "final_failures": []
+}

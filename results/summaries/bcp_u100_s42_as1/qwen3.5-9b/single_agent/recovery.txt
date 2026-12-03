@@ -1,0 +1,5 @@
+Job 78389: the agent finished all 100 questions (report.json at 2026-12-03T08:25:37+05:30); answer.sh then died
+reading its own file ("Stale file handle": a code push replaced it on NFS) before its end steps. Recovered by a
+CPU job (2026-12-03T08:29:13+05:30): single_agent_agent_end = report.json mtime; convert.py as answer.sh runs it; copied home.
+No end-of-run vLLM snapshot: summary.json vllm_server_totals uses the last 15-s metrics sample (see its "source").
+Since then the Slurm wrappers source their script, which bash reads whole, so a push cannot do this again.

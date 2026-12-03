@@ -1,0 +1,56 @@
+diff --git a/arcticswarm/tools/corpus_retriever.py b/arcticswarm/tools/corpus_retriever.py
+index bdbb94b..c9bf9af 100644
+--- a/arcticswarm/tools/corpus_retriever.py
++++ b/arcticswarm/tools/corpus_retriever.py
+@@ -407,6 +407,39 @@ class LocalCorpusRetriever(CorpusRetriever):
+         } for score, d in ranked]
+ 
+ 
++class HttpCorpusRetriever(CorpusRetriever):
++    """``local`` backend served by a retrieval service: ``web.corpus_local_path`` is its base URL.
++
++    The "call to your own search service" option of the template above, for a
++    self-hosted index (e.g. the BrowseComp-Plus Qwen3-Embedding-8B FAISS index).
++    The service answers ``POST {url}/search`` and ``POST {url}/fetch`` with JSON
++    ``{"query": str, "count": int}`` and returns ``{"results": [...]}``, already
++    in the normalised result shape of the module docstring.
++    """
++
++    def __init__(self, base_url: str) -> None:
++        self._base_url = base_url.rstrip("/")
++
++    def _post(self, path: str, query: str, count: int) -> list[dict[str, Any]] | None:
++        try:
++            resp = requests.post(
++                f"{self._base_url}/{path}",
++                json={"query": query, "count": count},
++                timeout=_REQUEST_TIMEOUT,
++            )
++            resp.raise_for_status()
++            return resp.json().get("results") or None
++        except Exception as exc:
++            logger.warning("Local corpus service %s failed: %s", path, exc)
++            return None
++
++    def search(self, query: str, count: int) -> list[dict[str, Any]] | None:
++        return self._post("search", query, count)
++
++    def fetch(self, query: str, count: int) -> list[dict[str, Any]] | None:
++        return self._post("fetch", query, count)
++
++
+ # ---------------------------------------------------------------------------
+ # Selection
+ # ---------------------------------------------------------------------------
+@@ -430,7 +463,10 @@ def build_corpus_retriever(config: Any, sf_client: Any = None) -> CorpusRetrieve
+             pat_connection=getattr(config, "corpus_pat_connection", "default") or "default",
+         )
+     if backend == "local":
+-        return LocalCorpusRetriever(getattr(config, "corpus_local_path", ""))
++        path = getattr(config, "corpus_local_path", "")
++        if path.startswith(("http://", "https://")):
++            return HttpCorpusRetriever(path)
++        return LocalCorpusRetriever(path)
+     if backend not in ("stub", ""):
+         logger.warning("Unknown web.corpus_backend=%r; using stub.", backend)
+     return StubCorpusRetriever()

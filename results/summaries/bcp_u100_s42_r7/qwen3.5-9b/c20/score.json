@@ -1,0 +1,85 @@
+{
+  "label": "qwen3.5-9b c20",
+  "dir": "results/turing/bcp_u100_s42_r7/qwen3.5-9b/c20",
+  "merged": [],
+  "manifest": "results/turing/manifests/bcp_test_u100_seed42.json",
+  "model": "Qwen/Qwen3.5-9B",
+  "cap": 20,
+  "force_answer_tokens": null,
+  "context_handling": null,
+  "n_manifest": 100,
+  "accounted": 100,
+  "pass_at_1": 0.34,
+  "correct": 34,
+  "final_answer_rate": 0.45,
+  "accuracy_when_answered": 0.7555555555555555,
+  "answered_unforced": 45,
+  "accuracy_unforced": 0.7555555555555555,
+  "forced": 0,
+  "forced_answered": 0,
+  "accuracy_forced": null,
+  "forced_at_call": null,
+  "forced_prompt_tokens": null,
+  "cap_hit_rate": 0.38,
+  "reached_cap_rate": 0.43,
+  "end_reasons": {
+    "final_answer": 45,
+    "call_cap": 38,
+    "output_truncated": 16,
+    "agent_error": 1
+  },
+  "judge": {
+    "judged": 45,
+    "judge_failure": 0,
+    "not_judged": 55
+  },
+  "llm_calls_per_q": {
+    "mean": 15.74,
+    "p50": 19.0,
+    "max": 20,
+    "sum": 1574
+  },
+  "searches_per_q": {
+    "mean": 16.27,
+    "p50": 18.0,
+    "max": 35,
+    "sum": 1627
+  },
+  "doc_reads_per_q": {
+    "mean": 0.0,
+    "p50": 0.0,
+    "max": 0,
+    "sum": 0
+  },
+  "completion_tokens_per_q": {
+    "mean": 4898.52,
+    "p50": 3414.5,
+    "max": 15805,
+    "sum": 489852
+  },
+  "prompt_tokens_per_q": {
+    "mean": 408838.5,
+    "p50": 523387.5,
+    "max": 613938,
+    "sum": 40883850
+  },
+  "max_prompt_tokens": {
+    "mean": 46948.97,
+    "p50": 54333.0,
+    "max": 77210,
+    "sum": 4694897
+  },
+  "evidence_recall": {
+    "mean": 0.47993650793650794,
+    "p50": 0.5357142857142857,
+    "max": 1.0,
+    "sum": 47.993650793650794
+  },
+  "questions_with_history_truncation": 6,
+  "questions_losing_full_question": 2,
+  "unfixed_writer_would_differ": 0,
+  "answer_wall_s": 1176.6129808425903,
+  "driver_wall_s": 1182.0243647098541,
+  "concurrency": 33,
+  "issues": []
+}

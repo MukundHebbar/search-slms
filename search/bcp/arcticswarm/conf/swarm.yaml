@@ -1,0 +1,8 @@
+# Swarm (gated bulletin board, the paper's ArcticSwarm row), merged after qwen35_9b_bcp.yaml.
+eval:
+  # Per-question budget T: the paper's 20,000 s. The orchestrator's staged wrap-up keys on it (App. G.3): at 0.9T
+  # subagents are told to wrap up; at T the soft deadline asks for the report (every tool result then says so);
+  # at T + 200 s a report is built from the board without the model; hard stop at T + 300 s. Lowered only if the 10-question pilot projects the 100-question run past 13 hours
+  # (search/IMPLEMENTATION_PLAN.md, ArcticSwarm section).
+  timeout: 20000
+  parallel: 10          # questions in flight (pilot: all 10 at once)

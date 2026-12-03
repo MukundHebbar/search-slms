@@ -1,0 +1,22 @@
+# rsync filter: the per-run summary files published with the code (sync.sh summaries). Everything else under
+# results/ stays on the cluster: trajectories, judge files, logs and agent records quote BrowseComp-Plus
+# questions and answers in plain text, which the benchmark ships encrypted.
++ */
++ score.json
++ summary.json
++ run_config*.json
++ evaluation_summary.json
++ judge_reconcile.json
++ resolved_config.yaml
++ services.txt
++ timeline*.tsv
++ node_info.txt
++ recovery.txt
++ compare.md
++ report.md
++ NOTES.md
++ breakdown.md
++ /manifests/*.json
++ /setup/*.txt
++ /staging/*.tsv
+- *

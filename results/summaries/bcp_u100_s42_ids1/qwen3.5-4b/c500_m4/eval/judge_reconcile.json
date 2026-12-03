@@ -1,0 +1,10 @@
+{
+  "eval_dir": "/scratch/mukund.hebbar/mas_slms/evals/bcp_u100_s42_ids1/qwen3.5-4b/c500_m4/trajectories",
+  "failures_by_round": [
+    [
+      "run_168"
+    ],
+    []
+  ],
+  "final_failures": []
+}

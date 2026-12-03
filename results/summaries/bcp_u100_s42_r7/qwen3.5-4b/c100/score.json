@@ -1,0 +1,70 @@
+{
+  "label": "qwen3.5-4b c100",
+  "dir": "bcp_u100_s42_r7/qwen3.5-4b/c100",
+  "merged": [],
+  "manifest": "manifests/bcp_test_u100_seed42.json",
+  "model": "Qwen/Qwen3.5-4B",
+  "cap": 100,
+  "n_manifest": 100,
+  "accounted": 100,
+  "pass_at_1": 0.32,
+  "correct": 32,
+  "final_answer_rate": 0.43,
+  "accuracy_when_answered": 0.7441860465116279,
+  "cap_hit_rate": 0.07,
+  "reached_cap_rate": 0.07,
+  "end_reasons": {
+    "final_answer": 43,
+    "output_truncated": 37,
+    "server_context_error": 13,
+    "call_cap": 7
+  },
+  "judge": {
+    "judged": 43,
+    "judge_failure": 0,
+    "not_judged": 57
+  },
+  "llm_calls_per_q": {
+    "mean": 31.68,
+    "p50": 24.5,
+    "max": 100,
+    "sum": 3168
+  },
+  "searches_per_q": {
+    "mean": 30.74,
+    "p50": 23.5,
+    "max": 100,
+    "sum": 3074
+  },
+  "completion_tokens_per_q": {
+    "mean": 10673.55,
+    "p50": 10277.5,
+    "max": 66614,
+    "sum": 1067355
+  },
+  "prompt_tokens_per_q": {
+    "mean": 1677885.12,
+    "p50": 827588.0,
+    "max": 8229542,
+    "sum": 167788512
+  },
+  "max_prompt_tokens": {
+    "mean": 67959.96,
+    "p50": 65125.0,
+    "max": 131014,
+    "sum": 6795996
+  },
+  "evidence_recall": {
+    "mean": 0.5043650793650793,
+    "p50": 0.5,
+    "max": 1.0,
+    "sum": 50.43650793650794
+  },
+  "questions_with_history_truncation": 57,
+  "questions_losing_full_question": 25,
+  "unfixed_writer_would_differ": 0,
+  "answer_wall_s": 6352.477271795273,
+  "driver_wall_s": 6357.151492834091,
+  "concurrency": 48,
+  "issues": []
+}

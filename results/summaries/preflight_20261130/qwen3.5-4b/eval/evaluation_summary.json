@@ -1,0 +1,29 @@
+{
+  "LLM": "Qwen/Qwen3.5-4B",
+  "Accuracy (%)": 0.0,
+  "Recall (%)": 31.94,
+  "avg_tool_stats": {
+    "search": 20.0
+  },
+  "Calibration Error (%)": 0.0,
+  "Retriever": "change me when submitting",
+  "Link": "change me when submitting",
+  "Evaluation Date": "2026-11-30",
+  "per_query_metrics": [
+    {
+      "query_id": "1029",
+      "correct": false,
+      "recall": 62.5
+    },
+    {
+      "query_id": "1144",
+      "correct": false,
+      "recall": 33.33
+    },
+    {
+      "query_id": "747",
+      "correct": false,
+      "recall": 0.0
+    }
+  ]
+}

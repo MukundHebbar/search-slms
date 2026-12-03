@@ -1,0 +1,26 @@
+# Swarm budget for our hardware (Qwen3.5-9B, one 48 GB L40S per vLLM server), merged after swarm.yaml:
+#   arcticswarm/answer.sh swarm RUN_ID COND -- swarm_budget.yaml
+# Everything else stays at the paper's values (qwen35_9b_bcp.yaml): up to 16 subagents, 5 teammates at a time,
+# 1,200 / 200 turns, 16,384 output tokens per call, compaction at 180K, reviewers and commit gate on.
+#
+# Why: the 10-question pilot at the paper's budget (swarm.yaml: T = 20,000 s; 4 questions on one server,
+# 2026-12-03, results/aborted/) was stopped after 1 h 45 min, with 1 question finished (after 3,909 s) and the other
+# 3 running since the start (T allows 5.6 h each). The server was saturated: KV cache 94%,
+# prefix-cache hits 13% (single agent: 55%), aggregate decode about 5 tokens/s. Over 100 client timeouts (120 s each)
+# discarded queued calls, so their long prompts were prefilled again on retry. Compaction calls timed out too, so
+# contexts grew past 180K. At that rate 100 questions take days, so we change two settings and one client setting:
+eval:
+  # T = 3,000 s (paper 20,000). Their staged wrap-up scales with T: subagents are told to wrap up at 0.9T, the report
+  # is requested at T, a report is built from the board at T + 200 s, and the hard stop is at T + 300 s.
+  # With 9 in flight (3 per server on 3 servers), 100 questions take about (100 / 9) x (T + 150 s) + (T + 300 s)
+  # ~ 10.6 h, which leaves margin under the 13-hour limit for questions that run to their deadline.
+  timeout: 3000
+  # 3 questions per server, not 4: the pilot's server was saturated at 4. Their pool sends each question to
+  # the least-busy server. For a 2-GPU job (one server), override with eval.parallel=3.
+  parallel: 9
+llm:
+  # Per-request HTTP timeout (paper / their default 120 s, meant for hosted APIs that answer within seconds). On a
+  # local server a slow call is queued, not stalled, so retrying it after 120 s throws away its prefill and adds load.
+  # Their compaction summary call is not streamed and often needs more than 120 s here. Dead servers are caught by
+  # answer.sh's watchdog, not by this timeout.
+  timeout: 1800

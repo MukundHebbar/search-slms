@@ -1,0 +1,182 @@
+{
+  "model": "mock/model",
+  "run_id": "mock/cF2",
+  "max_llm_calls": 100,
+  "planned": 1,
+  "finished": 1,
+  "missing": [],
+  "status_counts": {
+    "completed": 1
+  },
+  "end_reasons": {
+    "final_answer": 1
+  },
+  "completion_rate": 1.0,
+  "infra_retries": 0,
+  "driver_wall_s": 5.756720066070557,
+  "answer_wall_s": 3.2684133052825928,
+  "questions_per_min": 18.357531436744747,
+  "question_latency_s": {
+    "n": 1,
+    "mean": 3.2684133052825928,
+    "p50": 3.2684133052825928,
+    "p90": 3.2684133052825928,
+    "p95": 3.2684133052825928,
+    "max": 3.2684133052825928,
+    "min": 3.2684133052825928,
+    "sum": 3.2684133052825928
+  },
+  "llm_calls_per_question": {
+    "n": 1,
+    "mean": 30.0,
+    "p50": 30.0,
+    "p90": 30.0,
+    "p95": 30.0,
+    "max": 30,
+    "min": 30,
+    "sum": 30
+  },
+  "searches_per_question": {
+    "n": 1,
+    "mean": 29.0,
+    "p50": 29.0,
+    "p90": 29.0,
+    "p95": 29.0,
+    "max": 29,
+    "min": 29,
+    "sum": 29
+  },
+  "get_documents_per_question": {
+    "n": 1,
+    "mean": 0.0,
+    "p50": 0.0,
+    "p90": 0.0,
+    "p95": 0.0,
+    "max": 0,
+    "min": 0,
+    "sum": 0
+  },
+  "prompt_tokens_per_question": {
+    "n": 1,
+    "mean": 1017930.0,
+    "p50": 1017930.0,
+    "p90": 1017930.0,
+    "p95": 1017930.0,
+    "max": 1017930,
+    "min": 1017930,
+    "sum": 1017930
+  },
+  "completion_tokens_per_question": {
+    "n": 1,
+    "mean": 8210.0,
+    "p50": 8210.0,
+    "p90": 8210.0,
+    "p95": 8210.0,
+    "max": 8210,
+    "min": 8210,
+    "sum": 8210
+  },
+  "cached_prompt_tokens_per_question": {
+    "n": 1,
+    "mean": 0.0,
+    "p50": 0.0,
+    "p90": 0.0,
+    "p95": 0.0,
+    "max": 0,
+    "min": 0,
+    "sum": 0
+  },
+  "max_prompt_tokens_per_question": {
+    "n": 1,
+    "mean": 67554.0,
+    "p50": 67554.0,
+    "p90": 67554.0,
+    "p95": 67554.0,
+    "max": 67554,
+    "min": 67554,
+    "sum": 67554
+  },
+  "questions_hitting_call_limit": 0,
+  "questions_with_history_truncation": 0,
+  "questions_losing_full_question": 0,
+  "force_answer_tokens": 1000000,
+  "questions_forced": 0,
+  "forced_outcomes": {},
+  "unfixed_writer_differs": 0,
+  "writer_check_mismatch": 0,
+  "totals": {
+    "llm_calls": 30,
+    "tool_calls": 29,
+    "prompt_tokens": 1017930,
+    "completion_tokens": 8210,
+    "cached_prompt_tokens": 0
+  },
+  "call_latency_s": {
+    "n": 30,
+    "mean": 0.0801611344019572,
+    "p50": 0.0835803747177124,
+    "p90": 0.11685538291931152,
+    "p95": 0.1244463324546814,
+    "max": 0.12872958183288574,
+    "min": 0.031240224838256836,
+    "sum": 2.404834032058716
+  },
+  "call_ttft_s": {
+    "n": 30,
+    "mean": 0.07459311485290528,
+    "p50": 0.07679104804992676,
+    "p90": 0.11103367805480958,
+    "p95": 0.11882915496826173,
+    "max": 0.12632465362548828,
+    "min": 0.02711963653564453,
+    "sum": 2.237793445587158
+  },
+  "call_decode_tok_per_s": {
+    "n": 30,
+    "mean": 52356.23402484831,
+    "p50": 47512.029953796104,
+    "p90": 66285.03341626647,
+    "p95": 66939.62817884405,
+    "max": 113516.90215128384,
+    "min": 31464.45711156742,
+    "sum": 1570687.020745449
+  },
+  "call_prompt_tokens": {
+    "n": 30,
+    "mean": 33931.0,
+    "p50": 33920.0,
+    "p90": 60827.0,
+    "p95": 64190.450000000004,
+    "max": 67554,
+    "min": 350,
+    "sum": 1017930
+  },
+  "call_completion_tokens": {
+    "n": 30,
+    "mean": 273.6666666666667,
+    "p50": 274.0,
+    "p90": 274.0,
+    "p95": 274.0,
+    "max": 274,
+    "min": 273,
+    "sum": 8210
+  },
+  "call_finish_reasons": {
+    "stop": 30
+  },
+  "call_errors": 0,
+  "tool_latency_s": {
+    "n": 29,
+    "mean": 0.005431726061064622,
+    "p50": 0.005257368087768555,
+    "p90": 0.006167030334472657,
+    "p95": 0.006175088882446289,
+    "max": 0.006203889846801758,
+    "min": 0.004967451095581055,
+    "sum": 0.15752005577087402
+  },
+  "tool_errors": 0,
+  "completions_over_time_s": [
+    4.632404804229736
+  ]
+}

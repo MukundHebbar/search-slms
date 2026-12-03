@@ -1,0 +1,200 @@
+llm:
+  model: qwen3.5-9b
+  openai_endpoint: ''
+  backend: ''
+  max_tokens: 16384
+  max_turns: 1200
+  subagent_max_turns: 200
+  reasoning_effort: xhigh
+  streaming: true
+  timeout: 1800
+  compact_tokens: 180000
+  enable_1m_context: false
+  disable_responses_chaining: false
+  compaction_model: ''
+  max_tool_calls_per_turn: 0
+  orchestrator_max_tool_calls_per_turn: 0
+  always_execute_tools_per_turn: []
+  subagent_model: ''
+  subagent_reasoning_effort: xhigh
+  agent_model_base_url: http://127.0.0.1:8001/v1
+  enable_thinking: true
+  vllm_temperature: 0.6
+  vllm_top_p: 0.95
+  vllm_top_k: 20
+  vllm_presence_penalty: 0.0
+  vllm_max_model_len: 262144
+  vllm_served_model_id: Qwen/Qwen3.5-9B
+  vllm_max_output_tokens: 0
+  disable_closed_model_fallback: true
+  reasoning_effort_by_model: {}
+  subagent_reasoning_effort_by_model: {}
+  auditor_reasoning_effort_by_model: {}
+  disable_extended_thinking_by_model: {}
+swarm:
+  enabled: true
+  comm:
+  - bbs
+  orchestrator_prompt_mode: default
+  max_teammates: 5
+  max_subagents: 16
+  max_subagent_tasks: 3
+  disable_builder_idle: false
+  builder_idle_lifetime: -1
+  reset_auditor_history: false
+  auditor_model: ''
+  auditor_reasoning_effort: high
+  disable_auditor: false
+  realtime: false
+  realtime_timeout: 300
+  enable_force_submit: false
+  enforce_alt_task: true
+  disable_final_verification: false
+  skill_overrides: {}
+  broadcast_findings: false
+  peer_dm_summary: false
+  context_reset: false
+  system_reminder_interval: -1
+  profiles:
+  - browsing
+  - reasoning
+  bbs_channels: []
+  enable_content_cache: true
+  blocking_prepare_report: true
+  peer_tool_observation: false
+  peer_tool_observation_tools:
+  - edit_file
+  - str_replace_based_edit_tool
+  - bash
+  auditor_role: author
+  auditor_review_stall_s: 60.0
+  min_dedicated_reviewers: 1
+  min_builder_reviewers: 1
+  max_reviewer_remediations: 2
+web:
+  enabled: true
+  provider: corpus
+  no_js: false
+  no_fetch: false
+  fetch_backend: corpus
+  search_provider_order:
+  - brave
+  - tavily
+  - serper
+  disable_source_scorer: false
+  disable_bbs_isolation: false
+  force_bbs_isolation: false
+  cache_local_mirror: true
+  cache_local_dir: ''
+  cache_sync_every: 5
+  search_repeat_guard_hard_stop: true
+  search_neardup_hard_stop: 12
+  collapse_duplicate_tool_history: true
+  dup_history_keep_last: 1
+  use_fetch_compactor: false
+  use_pdf_compactor: false
+  max_tool_output_tokens: 5000
+  disable_self_reflection: false
+  browsing_max_search_plans: 2
+  browsing_max_reflection_loops: 2
+  browsing_reflection_model: ''
+  corpus_backend: local
+  corpus_account: ''
+  corpus_db: ''
+  corpus_schema: ''
+  corpus_chunked_service: ''
+  corpus_service: ''
+  corpus_pat_connection: default
+  corpus_local_path: http://127.0.0.1:8090
+  fetch_cache_path: 'off'
+  cortex_account: ''
+tools:
+  agent:
+  - load_skill
+  - web_search
+  - web_fetch
+  - calculator
+  - read_file
+  orchestrator:
+  - reasoning
+  - load_skill
+  agent_skills:
+  - web-research-corpus
+  - tool-usage-policy-browsing-corpus
+  orchestrator_skills: []
+  idle_reviewer: []
+  profiles:
+    browsing:
+      tools:
+      - web_search
+      - web_fetch
+      - read_file
+      - calculator
+      skills:
+      - web-research-corpus
+      - tool-usage-policy-browsing-corpus
+      description: ''
+      bbs_channels: []
+    reasoning:
+      tools:
+      - reasoning
+      skills:
+      - deep-reasoning
+      description: ''
+      bbs_channels: []
+skills:
+  legacy_format: false
+  per_skill_tools: false
+azure:
+  enabled: false
+  use_chat_completions: false
+odl:
+  hybrid: docling-fast
+  hybrid_url: ''
+  hybrid_timeout: 60000
+  hybrid_fallback_timeout: 300
+  force_ocr: false
+eval:
+  datasets:
+  - BROWSECOMP_PLUS_V1
+  csv_path: /home/mukund.hebbar/mas_slms/data/arcticswarm/bcp_u100_s42_as1_swarm_check.csv
+  output: /scratch/mukund.hebbar/mas_slms/runs/bcp_u100_s42_as1/qwen3.5-9b/swarm_check/arcticswarm
+  parallel: 3
+  timeout: 3000
+  prepare_timeout: 300
+  repeat: 1
+  max_retries: 0
+  judge_model: unused
+  judge_model_base_url: http://127.0.0.1:9/v1
+  custom_judge_prompt: ''
+  qa_llm: false
+  vip_only: true
+  limit: 0
+  offset: 0
+  conv_id: ''
+  eval_mode: null
+  subset_filter: null
+  resume: false
+  rerun_errors: false
+  rerun_timeouts: false
+  rerun_wrong: false
+  checkpoint_interval: 1
+  rebuild_from_trajectories: false
+  verbose: false
+  stream: true
+  gated_retry: false
+  retry_threshold: -0.38
+  max_retry_fraction: 0.5
+vision: false
+date_override: ''
+prompt_style: ''
+enable_empty_answer_recovery: true
+surface_bbs_candidates: true
+compaction_prune_junk: true
+enable_compact_reflection: false
+enable_candidate_emergence_sweep: true
+candidate_emergence_min_chars: 60
+candidate_emergence_max_turns: 8
+alt_task_force_dispatch: false
+reframe_prompt: false
+reject_refusal_reports: true

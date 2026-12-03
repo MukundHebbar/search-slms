@@ -1,0 +1,81 @@
+{
+  "label": "mock cap 100",
+  "dir": "/home/mukund.hebbar/mas_slms/results/preflight_mock_r9_20261130/c100",
+  "merged": [],
+  "manifest": "/home/mukund.hebbar/mas_slms/results/preflight_mock_r9_20261130/data/manifest.json",
+  "model": "mock/model",
+  "cap": 100,
+  "force_answer_tokens": null,
+  "n_manifest": 16,
+  "accounted": 16,
+  "pass_at_1": 0.4375,
+  "correct": 7,
+  "final_answer_rate": 0.4375,
+  "accuracy_when_answered": 1.0,
+  "answered_unforced": 7,
+  "accuracy_unforced": 1.0,
+  "forced": 0,
+  "forced_answered": 0,
+  "accuracy_forced": null,
+  "forced_at_call": null,
+  "forced_prompt_tokens": null,
+  "cap_hit_rate": 0.25,
+  "reached_cap_rate": 0.25,
+  "end_reasons": {
+    "final_answer": 7,
+    "call_cap": 4,
+    "output_truncated": 1,
+    "no_answer": 1,
+    "server_context_error": 1,
+    "tool_error": 1,
+    "tool_call_parse_error": 1
+  },
+  "judge": {
+    "judged": 7,
+    "judge_failure": 0,
+    "not_judged": 9
+  },
+  "llm_calls_per_q": {
+    "mean": 31.9375,
+    "p50": 3.0,
+    "max": 100,
+    "sum": 511
+  },
+  "searches_per_q": {
+    "mean": 31.25,
+    "p50": 2.0,
+    "max": 100,
+    "sum": 500
+  },
+  "completion_tokens_per_q": {
+    "mean": 8737.25,
+    "p50": 819.0,
+    "max": 27392,
+    "sum": 139796
+  },
+  "prompt_tokens_per_q": {
+    "mean": 2474262.5,
+    "p50": 7992.0,
+    "max": 8814636,
+    "sum": 39588200
+  },
+  "max_prompt_tokens": {
+    "mean": 50832.125,
+    "p50": 4978.0,
+    "max": 155037,
+    "sum": 813314
+  },
+  "evidence_recall": {
+    "mean": 0.0,
+    "p50": 0.0,
+    "max": 0.0,
+    "sum": 0.0
+  },
+  "questions_with_history_truncation": 5,
+  "questions_losing_full_question": 0,
+  "unfixed_writer_would_differ": 0,
+  "answer_wall_s": 133.73605632781982,
+  "driver_wall_s": 139.9083833694458,
+  "concurrency": 12,
+  "issues": []
+}

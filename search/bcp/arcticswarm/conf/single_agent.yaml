@@ -1,0 +1,10 @@
+# Single agent ("Single agent (ArcticSwarm)" in the paper: one browsing agent answers directly; no orchestrator,
+# board, reviewers or commit gate). answer.sh merges their conf/bench/browsecomp_plus_qwen_single_agent.yaml
+# (swarm.enabled: false) after qwen35_9b_bcp.yaml, then this file.
+eval:
+  # Per-question budget. The paper's 20,000 s would let one stuck question hold the run for 5.6 h; 9,000 s
+  # (their shipped browsecomp_plus*.yaml value) keeps 100 questions under the 4-hour limit: with 24 in flight
+  # all have started within about 1.5 h. Unlike the swarm, the single agent has no staged wrap-up: a question
+  # that reaches the budget ends without an answer (eval/runner.py force-report recovery is swarm-only).
+  timeout: 9000
+  parallel: 24          # questions in flight, spread over the vLLM servers (least-connections, one server per question)

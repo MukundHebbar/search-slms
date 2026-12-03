@@ -1,0 +1,208 @@
+{
+  "model": "mock/model",
+  "run_id": "mock/c100",
+  "max_llm_calls": 100,
+  "planned": 16,
+  "finished": 16,
+  "missing": [],
+  "status_counts": {
+    "incomplete": 6,
+    "completed": 7,
+    "agent_error": 2,
+    "infra_error": 1
+  },
+  "end_reasons": {
+    "call_cap": 4,
+    "final_answer": 7,
+    "output_truncated": 1,
+    "no_answer": 1,
+    "server_context_error": 1,
+    "tool_error": 1,
+    "tool_call_parse_error": 1
+  },
+  "completion_rate": 0.4375,
+  "infra_retries": 1,
+  "driver_wall_s": 137.93328857421875,
+  "answer_wall_s": 131.5123805999756,
+  "questions_per_min": 7.299692968984079,
+  "question_latency_s": {
+    "n": 16,
+    "mean": 37.828024715185165,
+    "p50": 0.9154541492462158,
+    "p90": 130.42031073570251,
+    "p95": 130.77991795539856,
+    "max": 131.5123805999756,
+    "min": 0.1167764663696289,
+    "sum": 605.2483954429626
+  },
+  "llm_calls_per_question": {
+    "n": 16,
+    "mean": 31.875,
+    "p50": 3.0,
+    "p90": 100.0,
+    "p95": 100.0,
+    "max": 100,
+    "min": 1,
+    "sum": 510
+  },
+  "searches_per_question": {
+    "n": 16,
+    "mean": 31.25,
+    "p50": 2.0,
+    "p90": 100.0,
+    "p95": 100.0,
+    "max": 100,
+    "min": 0,
+    "sum": 500
+  },
+  "get_documents_per_question": {
+    "n": 16,
+    "mean": 0.0,
+    "p50": 0.0,
+    "p90": 0.0,
+    "p95": 0.0,
+    "max": 0,
+    "min": 0,
+    "sum": 0
+  },
+  "prompt_tokens_per_question": {
+    "n": 16,
+    "mean": 2474262.5,
+    "p50": 7992.0,
+    "p90": 8807459.5,
+    "p95": 8812239.0,
+    "max": 8814636,
+    "min": 350,
+    "sum": 39588200
+  },
+  "completion_tokens_per_question": {
+    "n": 16,
+    "mean": 8737.25,
+    "p50": 819.0,
+    "p90": 27392.0,
+    "p95": 27392.0,
+    "max": 27392,
+    "min": 273,
+    "sum": 139796
+  },
+  "cached_prompt_tokens_per_question": {
+    "n": 16,
+    "mean": 0.0,
+    "p50": 0.0,
+    "p90": 0.0,
+    "p95": 0.0,
+    "max": 0,
+    "min": 0,
+    "sum": 0
+  },
+  "max_prompt_tokens_per_question": {
+    "n": 16,
+    "mean": 50832.125,
+    "p50": 4978.0,
+    "p90": 154739.0,
+    "p95": 154814.25,
+    "max": 155037,
+    "min": 350,
+    "sum": 813314
+  },
+  "questions_hitting_call_limit": 4,
+  "questions_with_history_truncation": 5,
+  "questions_losing_full_question": 0,
+  "force_answer_tokens": 0,
+  "questions_forced": 0,
+  "forced_outcomes": {},
+  "unfixed_writer_differs": 0,
+  "writer_check_mismatch": 0,
+  "totals": {
+    "llm_calls": 511,
+    "tool_calls": 500,
+    "prompt_tokens": 39588200,
+    "completion_tokens": 139796,
+    "cached_prompt_tokens": 0
+  },
+  "call_latency_s": {
+    "n": 511,
+    "mean": 0.5576413858193474,
+    "p50": 0.6180102825164795,
+    "p90": 0.8553600311279297,
+    "p95": 0.9141888618469238,
+    "max": 1.049386739730835,
+    "min": 0.02063131332397461,
+    "sum": 284.9547481536865
+  },
+  "call_ttft_s": {
+    "n": 510,
+    "mean": 0.5436748373742197,
+    "p50": 0.6067262887954712,
+    "p90": 0.8403245925903321,
+    "p95": 0.8834201693534851,
+    "max": 1.0196599960327148,
+    "min": 0.03160715103149414,
+    "sum": 277.27416706085205
+  },
+  "call_decode_tok_per_s": {
+    "n": 509,
+    "mean": 24648.016088828845,
+    "p50": 24963.925970979235,
+    "p90": 34425.932419353914,
+    "p95": 35985.13875023783,
+    "max": 159387.570174038,
+    "min": 1686.0163079676659,
+    "sum": 12545840.189213883
+  },
+  "call_prompt_tokens": {
+    "n": 509,
+    "mean": 77776.42436149312,
+    "p50": 81632.0,
+    "p90": 139395.2,
+    "p95": 147167.80000000002,
+    "max": 155037,
+    "min": 350,
+    "sum": 39588200
+  },
+  "call_completion_tokens": {
+    "n": 509,
+    "mean": 274.6483300589391,
+    "p50": 274.0,
+    "p90": 274.0,
+    "p95": 274.0,
+    "max": 714,
+    "min": 238,
+    "sum": 139796
+  },
+  "call_finish_reasons": {
+    "stop": 508,
+    "length": 1,
+    "None": 2
+  },
+  "call_errors": 1,
+  "tool_latency_s": {
+    "n": 500,
+    "mean": 0.04253313970565796,
+    "p50": 0.024206876754760742,
+    "p90": 0.05081820487976075,
+    "p95": 0.062113511562347415,
+    "max": 6.032022476196289,
+    "min": 0.005275726318359375,
+    "sum": 21.26656985282898
+  },
+  "tool_errors": 2,
+  "completions_over_time_s": [
+    5.128509521484375,
+    5.411853075027466,
+    5.6391661167144775,
+    5.712754011154175,
+    5.730957269668579,
+    5.839220762252808,
+    5.908341884613037,
+    6.034406423568726,
+    6.125380277633667,
+    18.237735271453857,
+    19.000425338745117,
+    64.31725573539734,
+    134.09268379211426,
+    135.27190160751343,
+    135.52477049827576,
+    136.35954785346985
+  ]
+}

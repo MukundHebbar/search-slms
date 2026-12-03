@@ -1,0 +1,17 @@
+{
+  "model": "Qwen/Qwen3.5-9B",
+  "questions": 100,
+  "end_reasons": {
+    "final_answer": 100
+  },
+  "context_handling": "observation masking: last 4 search turns kept",
+  "answer_wall_s": 3290.3662226200104,
+  "driver_wall_s": 3290.3662226200104,
+  "llm_calls": 5488,
+  "tool_calls": 6229,
+  "prompt_tokens": 101504898,
+  "completion_tokens": 2780683,
+  "calls_hit_max_tokens": 0,
+  "questions_without_full_question": 0,
+  "masking_replay_mismatches": []
+}
