@@ -34,8 +34,8 @@ This plan covers how we set up and launch the BrowseComp-Plus timing experiment 
 | Run `bcp_u100_s42_ids1`: i-DeepSearch observation masking, their code unmodified, our 100 questions | smoke test 77488 (4 questions); then 4B answer 77489 → 4B judge 77490 → 9B answer 77491 → 9B judge 77492, chained on node07 | **done**: see "i-DeepSearch results" |
 | Runner: upstream `get_document` as an option (`BCP_GET_DOCUMENT=1`: retriever `--get-document`, prompt `QUERY_TEMPLATE`); tool counts by tool name (`get_document` no longer counted as a search; 2 misspelled `brown.search` calls in ids1 9B no longer counted either) | laptop; mock preflight 77913 (CPU-only, default path) | **done**: 32/32; the r11 driver started with exactly search + get_document |
 | Run `bcp_u100_s42_r11`: r10 plus `get_document`, 9B only | 9B answer 77914 → judge 77915, node07 (4 GPUs) | **done**: **47%** (r10 42%, p = 0.33; i-DeepSearch 50%, p = 0.69), 1,579 s answering. See "Run r11 results". |
-| ArcticSwarm: pinned checkout + retriever patch, venv on node-local scratch (node08 done; node09 2026-12-03, because node08's 4 GPUs were taken by another user's job until 2026-12-04 12:00); our retrieval service, configs, run script, converter (`convert.py`); `score.py` reads its records | `setup.sbatch install_arcticswarm.sh` and `stage_assets.sh`, CPU-only; laptop: `bcp/arcticswarm/` | in progress |
-| Run `bcp_u100_s42_as1`: ArcticSwarm, Qwen3.5-9B, single agent and swarm | smoke tests; single agent (≤4 h, 2 GPUs) → judge; swarm pilot at the paper's T (stopped: too slow); 3-question check of the reduced budget; swarm, all 100 with `swarm_budget.yaml` (≤13 h, 4 GPUs) → judge; chained, ≤4 GPUs at a time | running. See "ArcticSwarm (run as1)". |
+| ArcticSwarm: pinned checkout + retriever patch, venv on node-local scratch (node08 done; node09 2026-12-03, because node08's 4 GPUs were taken by another user's job until 2026-12-04 12:00); our retrieval service, configs, run script, converter (`convert.py`); `score.py` reads its records | `setup.sbatch install_arcticswarm.sh` and `stage_assets.sh`, CPU-only; laptop: `bcp/arcticswarm/` | **done** (both modes run) |
+| Run `bcp_u100_s42_as1`: ArcticSwarm, Qwen3.5-9B, single agent and swarm | smoke tests; single agent (≤4 h, 2 GPUs) → judge; swarm pilot at the paper's T (stopped: too slow); 3-question check of the reduced budget; swarm, all 100 with `swarm_budget.yaml` (≤13 h, 4 GPUs) → judge; chained, ≤4 GPUs at a time | **done**: single agent **48%** (2.65 h), swarm **43%** (10.1 h; 80 of 100 forced at T). See "ArcticSwarm (run as1)". |
 
 **Results (`bcp_u100_s42_r6`, 100 questions, 4× L40S per model, full table in `report.md`):**
 
@@ -359,14 +359,14 @@ Serving: 4B 56 in flight (GPU 0's server 449K KV tokens, the others 973K); 9B 39
 - Single agent launched 2026-12-03 05:00 on 2 GPUs (one vLLM server, 10 in flight, ≤4 h; job 78382), because the account cap left only 2 free; from the smoke cost (~10 calls, 1–5 min per question) one server needs ~1–1.5 h. Answers do not depend on the server count. Judge (78384) chained on the same 2 GPUs (TP 2; the official judge samples at temperature 0.7, so TP 2 vs 4 is immaterial). 20 min in: 17/100 done → ~2 h in all.
 - **First attempts crashed (05:32): vLLM CUDA out of memory.** At `--gpu-memory-utilization 0.95` with the paper's 16,384-token batches, prefill needed 0.4–0.8 GB buffers beyond vLLM's start-up profile; the single agent's engine died after 29 questions and their runner then recorded the other 71 as connection errors within minutes; the pilot was showing the same warnings and was stopped. Both moved to `results/aborted/` (`*_oom`). Fix: 0.88 (earlier runs used 0.92 with half the batch), and `answer.sh` now stops the agent when a server dies (process gone or `/health` failing 3 times). Relaunched 05:50: single agent 78389 → judge 78390 (node09), pilot 78391 (node07), same settings otherwise.
 - Swarm pilot first launched 2026-12-03 05:27 on node07, 2 GPUs (one server), first 10 manifest questions, paper values (T = 20,000 s), 4 in flight (job 78385) — alongside the single agent, so 4 GPUs in all. 4 per server equals the busiest server of the full run (10 questions over 3 servers: 4/3/3), so per-question times carry over to the projection.
-- Swarm run 78404 started 2026-12-03 08:36 on node07 (4 GPUs).
+- Swarm run 78404 started 2026-12-03 08:36 on node07 (4 GPUs), finished 18:43 (10 h 08 min in the job, 10.1 h answering); judge 78405 18:43–18:47.
 
 **ArcticSwarm results** (our 100 questions, Qwen3-32B judge; earlier 9B rows from this file for reference):
 
 | Condition | Accuracy | Answered | Wall | Notes |
 |---|---|---|---|---|
 | ArcticSwarm single agent, Qwen3.5-9B (as1) | **48.0%** | 100/100 | 2.65 h (1 server, 10 in flight) | T = 9,000 s never reached; 5 questions compacted, and each lost the verbatim question |
-| ArcticSwarm swarm, Qwen3.5-9B (as1, T = 3,000 s) | running | | | |
+| ArcticSwarm swarm, Qwen3.5-9B (as1, T = 3,000 s) | **43.0%** | 100/100 (20 on its own, 80 forced at T) | 10.1 h (3 servers, 9 in flight) | own answers 16/20 correct, forced 27/80; 62 questions compacted, the orchestrator kept the verbatim question in all 100 |
 | i-DeepSearch masking, 9B (ids1) | 50.0% | 100/100 | | |
 | r11 (r10 + get_document), 9B | 47.0% | 79/100 | | |
 | Paper, Qwen3.5-27B, single agent / swarm (830 questions, GPT-4.1 judge) | 48.4% / 82.6% | | | not directly comparable |
@@ -398,6 +398,14 @@ Serving: 4B 56 in flight (GPU 0's server 449K KV tokens, the others 973K); 9B 39
   - The quirk at a question's end (`Bad file descriptor`) occurred 4 times, and 3 `reasoning`-tool calls failed.
   - Mean 2,879 s per question projects 100 at 9 in flight to (100 / 9) × 2,879 + 3,305 ≈ 9.8 h.
 - Single agent's judge: 78407 (node07, 2 GPUs, 5 min): **48.0%** (Qwen3-32B judge, 100 questions, 0 judge failures; `score.json`). See "ArcticSwarm results" below. Swarm run, all 100: 78404 (4 GPUs: retriever plus 3 servers; node07, node08 or node09), after the check and that judge, so ≤4 GPUs at a time. Its judge 78405 (2 GPUs) follows.
+- **Swarm finished 18:43, all 100 answered; judge 78405: 43.0%** (0 judge failures; `score.json`). Below the single agent (48.0%): 36 both correct, 12 single agent only, 7 swarm only (McNemar exact p = 0.36, so not a significant difference either way on 100).
+  - End reasons: 20 `final_answer` (16 correct; the single agent got 13 of the same 20), 80 `forced_answer` at T (27 correct; the single agent got 35 of the same 80). Mean 3,123 s, max 3,306 s per question.
+  - The swarm almost always uses the full budget: on the 45 questions the single agent finished in under 10 min (it got 34 right), the swarm was forced at T on 31 and got 28 right. All 12 questions only the single agent got right ended in a forced report; the swarm had retrieved a gold document in 9 of them.
+  - Gold document retrieved / correct when retrieved: swarm 72 / 43 (60%), single agent 67 / 48 (72%), ids1 74 / 49, r11 59 / 46. The swarm finds the answer document as often as i-DeepSearch but converts worse; at this T the loss is in finishing, not in finding.
+  - Cost per question (mean): 132 model calls, 57 searches, 1.4 document reads, 7.5M input and 48K generated tokens (single agent: 10.5 calls, 14 searches, 0.66M / 3.6K). 5.2 teammates and 31 board messages per question. vLLM counted 24,491 requests, 1,027M prompt and 14.6M generated tokens in all.
+  - Largest prompt p50 183K, max 223K. 62 questions compacted (153 compactions, 8 failed), mostly in subagents; the orchestrator's final prompt held the verbatim question in all 100.
+  - Logs: 0 client timeouts; 68 `reasoning`-tool and 51 source-scorer calls failed; the end-of-question `Bad file descriptor` quirk 295 times, recovered by their retry.
+  - Not a test of the paper's swarm: T is 3,000 s instead of 20,000 s (median 104 min per question in the paper), and the model is 9B instead of 27B.
 
 ## Layout
 

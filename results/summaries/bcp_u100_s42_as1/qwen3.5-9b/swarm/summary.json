@@ -1,0 +1,31 @@
+{
+  "model": "Qwen/Qwen3.5-9B",
+  "agent": "ArcticSwarm swarm",
+  "questions": 100,
+  "end_reasons": {
+    "final_answer": 20,
+    "forced_answer": 80
+  },
+  "context_handling": "ArcticSwarm compaction cascade at 180000 tokens",
+  "answer_wall_s": 36362.08308029175,
+  "driver_wall_s": 36362.08308029175,
+  "time_limit_s": 3000.0,
+  "llm_calls": 13245,
+  "tool_calls": 18186,
+  "prompt_tokens": 748674017,
+  "completion_tokens": 4827952,
+  "latency_s": {
+    "mean": 3123.3389,
+    "max": 3305.7
+  },
+  "questions_compacted": 62,
+  "questions_without_verbatim_question_at_end": 0,
+  "corpus_requests_unmatched": 1,
+  "retrieval_log_requests": 8333,
+  "vllm_server_totals": {
+    "prompt_tokens": 1027483025,
+    "generation_tokens": 14626679,
+    "requests": 24491,
+    "source": "start and end snapshots"
+  }
+}

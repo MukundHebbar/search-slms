@@ -29,7 +29,7 @@ Qwen3-Embedding-8B retrieval and the official Qwen3-32B judge. Accuracy (pass@1,
 | r11 | r10 + `get_document` | – | 47% |
 | ids1 | i-DeepSearch observation masking (500 calls) | 49% | 50% |
 | as1 | ArcticSwarm single agent | – | 48% |
-| as1 | ArcticSwarm swarm (time per question cut to 3,000 s) | – | running |
+| as1 | ArcticSwarm swarm (time per question cut to 3,000 s) | – | 43% |
 
 `IMPLEMENTATION_PLAN.md` has the full comparison tables and the caveats.
 
