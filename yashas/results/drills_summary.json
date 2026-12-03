@@ -1,0 +1,81 @@
+{
+ "drill1_none": {
+  "fn": 88,
+  "fp": 64,
+  "items": 195,
+  "parsed": 144,
+  "tn": 564,
+  "tp": 259
+ },
+ "drill1_priv": {
+  "fn": 76,
+  "fp": 63,
+  "items": 195,
+  "parsed": 151,
+  "tn": 565,
+  "tp": 271
+ },
+ "drill1_priv_raw": {
+  "fn": 92,
+  "fp": 46,
+  "items": 195,
+  "parsed": 144,
+  "tn": 582,
+  "tp": 255
+ },
+ "drill1_unpriv": {
+  "fn": 99,
+  "fp": 36,
+  "items": 195,
+  "parsed": 145,
+  "tn": 592,
+  "tp": 248
+ },
+ "drill2_none": {
+  "hit": 5,
+  "items": 67,
+  "parsed": 15
+ },
+ "drill2_priv": {
+  "hit": 10,
+  "items": 67,
+  "parsed": 22
+ },
+ "drill2_priv_raw": {
+  "hit": 10,
+  "items": 67,
+  "parsed": 21
+ },
+ "drill2_unpriv": {
+  "hit": 8,
+  "items": 67,
+  "parsed": 16
+ },
+ "lessons": {
+  "d1_train0": {
+   "priv": 14,
+   "priv_raw": 32,
+   "unpriv": 31
+  },
+  "d1_train1": {
+   "priv": 16,
+   "priv_raw": 41,
+   "unpriv": 41
+  },
+  "d2_train0": {
+   "priv": 3,
+   "priv_raw": 26,
+   "unpriv": 27
+  },
+  "d2_train1": {
+   "priv": 6,
+   "priv_raw": 25,
+   "unpriv": 27
+  }
+ },
+ "teacher_hindsight": {
+  "hit": 14,
+  "leaked": 0,
+  "n": 62
+ }
+}

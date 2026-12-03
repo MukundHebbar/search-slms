@@ -1,0 +1,14 @@
+diff --git a/runner/evaluate.py b/runner/evaluate.py
+index 3f790c0..da36457 100644
+--- a/runner/evaluate.py
++++ b/runner/evaluate.py
+@@ -337,6 +337,9 @@ async def eval_single_query(
+         result = await run_single_episode(env=env, policy=policy)
+         result["query_id"] = qid
+         result["query"] = query_text[:80]
++        if not getattr(dataset, "is_answer_evaluation", False) and os.environ.get("HS_ANSWER_ALL") == "1":
++            # BrowseComp-Plus only scores recall upstream; produce the final answer with the same QA answer step
++            result["predicted_answer"] = await _generate_qa_answer(env, policy)
+         if getattr(dataset, "is_answer_evaluation", False):
+             predicted = await _generate_qa_answer(env, policy)
+             gold_answers = dataset.get_golden_answers(qid)

@@ -14,6 +14,7 @@ published systems run unmodified (i-DeepSearch observation masking, Snowflake Ar
 | `search/TURING_GUIDE.md` | cluster facts, account limits, verified Slurm settings |
 | `search/bcp/` | code: `env.sh` (all pins and paths), `runner/` (our agent loop, retrieval server, judge), `ideepsearch/` and `arcticswarm/` (adapters for the published systems), `setup/`, `slurm/`, `tools/` (`score.py` and checks), `sync.sh` |
 | `results/summaries/` | per-run summaries copied from the cluster (see below) |
+| `yashas/` | Yashas's experiments: failure audit of r11, teacher/student probes, our official-style harness, Harness-Search and DR Tulu 2 reproductions (start at `yashas/README.md`) |
 
 ## Results in this repo
 

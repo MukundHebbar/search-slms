@@ -1,0 +1,109 @@
+diff --git a/agent_search/agent/loop.py b/agent_search/agent/loop.py
+index 55119a9..d69fd81 100644
+--- a/agent_search/agent/loop.py
++++ b/agent_search/agent/loop.py
+@@ -54,6 +54,11 @@ _FIX = re.compile(r"<fix>(.*?)</fix>", re.DOTALL | re.IGNORECASE)
+ DEFAULT_CTX_WINDOW = 131072
+ DEFAULT_CTX_STOP_FRAC = 0.90
+ 
++# AGENT_MAX_SEARCHES (agent.max_searches) caps the `search` calls of an episode, separately from
++# max_steps: once that many searches have run, the next turn is the forced final turn, through the
++# same nudge and elicitation as the context budget. Document reads do not count. Unset or 0 = no cap.
++SEARCH_TOOL = "search"
++
+ # The reserved final turn's message. FORCED_ANSWER_NUDGE (agent.forced_answer_nudge) replaces it;
+ # the ITER files carry DIVER's "Retrieval complete. You are forbidden to call any tools now. ..."
+ DEFAULT_BUDGET_NUDGE = ("STEP BUDGET REACHED — this is your FINAL turn. Do NOT search or fetch again. Give your "
+@@ -244,6 +249,7 @@ def run_episode(policy: Policy, task: Task, workspace: WorkspaceLike,
+     ctx_window = int(os.environ.get("AGENT_CTX_WINDOW", str(DEFAULT_CTX_WINDOW)))
+     ctx_stop_frac = float(os.environ.get("AGENT_CTX_STOP_FRAC", str(DEFAULT_CTX_STOP_FRAC)))
+     ctx_threshold = ctx_stop_frac * ctx_window if ctx_stop_frac < 1.0 else None
++    max_searches = int(os.environ.get("AGENT_MAX_SEARCHES") or 0)
+ 
+     for _step_i in range(max_steps):
+         # Proactive early-stop check: fires before another normal search/fetch step is taken,
+@@ -253,14 +259,17 @@ def run_episode(policy: Policy, task: Task, workspace: WorkspaceLike,
+         # already past the threshold, rather than waiting for max_steps to overflow reactively.
+         ctx_budget_hit = (ctx_threshold is not None and not nudge_injected and steps
+                           and _last_prompt_tokens(usage_fn) >= ctx_threshold)
+-        is_forced_final_turn = (_step_i == max_steps - 1) or ctx_budget_hit
++        search_cap_hit = (max_searches > 0 and not nudge_injected
++                          and sum(s.name == SEARCH_TOOL for s in steps) >= max_searches)
++        is_forced_final_turn = (_step_i == max_steps - 1) or ctx_budget_hit or search_cap_hit
+         if force_answer and is_forced_final_turn and steps and not nudge_injected:
+             _push(Step(
+                 name="budget", args={},
+                 observation=f"<tool_response>{budget_nudge()}</tool_response>",
+                 raw_output="", t_llm=0.0))
+             nudge_injected = True
+-            nudge_reason = "ctx_budget" if ctx_budget_hit else "max_steps"
++            nudge_reason = ("ctx_budget" if ctx_budget_hit
++                            else "search_cap" if search_cap_hit else "max_steps")
+         t0 = time.monotonic()
+         try:
+             raw = policy.propose(task, steps)
+@@ -412,8 +421,8 @@ def run_episode(policy: Policy, task: Task, workspace: WorkspaceLike,
+             # turn, whichever triggered it, never hit a terminal branch. Relabel to "ctx_budget"
+             # when that was the trigger, so a proactively-stopped episode is distinguishable in
+             # provenance from one that genuinely ran out its full step budget.
+-            if nudge_reason == "ctx_budget":
+-                reason = "ctx_budget"
++            if nudge_reason in ("ctx_budget", "search_cap"):
++                reason = nudge_reason
+             answer, elicitation = _elicit_inline(policy, task, steps, terminal=terminal)
+             if answer:
+                 final_answer = answer
+diff --git a/agent_search/evaluation/identity.py b/agent_search/evaluation/identity.py
+index 49a374a..6393cb4 100644
+--- a/agent_search/evaluation/identity.py
++++ b/agent_search/evaluation/identity.py
+@@ -169,6 +169,7 @@ def _resolve_env_knobs() -> dict:
+         knobs["AGENT_CTX_WINDOW"] = int(_os.environ.get("AGENT_CTX_WINDOW", str(DEFAULT_CTX_WINDOW)))
+         knobs["AGENT_CTX_STOP_FRAC"] = float(
+             _os.environ.get("AGENT_CTX_STOP_FRAC", str(DEFAULT_CTX_STOP_FRAC)))
++        knobs["AGENT_MAX_SEARCHES"] = int(_os.environ.get("AGENT_MAX_SEARCHES") or 0)
+     except Exception:
+         pass
+ 
+diff --git a/agent_search/evaluation/runner.py b/agent_search/evaluation/runner.py
+index 7dacf0b..0e82b9b 100644
+--- a/agent_search/evaluation/runner.py
++++ b/agent_search/evaluation/runner.py
+@@ -88,13 +88,13 @@ def _aggregate(scored: list) -> dict:
+         if vals:
+             agg[k] = sum(vals) / len(vals)
+     # non-termination rate: the fraction whose episode was ended by a budget rather than by the
+-    # agent: the loop driver's step cap ("max_steps") or proactive context stop ("ctx_budget"),
+-    # or the SDK driver's turn cap ("max_turns"). How to read a budget-diluted EM/fix_ok.
++    # agent: the loop driver's step cap ("max_steps"), proactive context stop ("ctx_budget") or
++    # search cap ("search_cap"), or the SDK driver's turn cap ("max_turns"). How to read a budget-diluted EM/fix_ok.
+     agg["timeout_rate"] = sum(1 for r in scored if r.get("stopped") in _BUDGET_STOPS) / n
+     return agg
+ 
+ 
+-_BUDGET_STOPS = ("max_steps", "ctx_budget", "max_turns")
++_BUDGET_STOPS = ("max_steps", "ctx_budget", "search_cap", "max_turns")
+ 
+ 
+ def _load_rows(rows_path: str) -> tuple[list, set]:
+diff --git a/agent_search/experiment.py b/agent_search/experiment.py
+index e4dbd18..9903cf2 100644
+--- a/agent_search/experiment.py
++++ b/agent_search/experiment.py
+@@ -77,6 +77,7 @@ SCHEMA: dict[str, dict[str, Key]] = {
+         "ctx_window": Key(131072, "env", "AGENT_CTX_WINDOW", "the serving model's context window (tokens)"),
+         "max_history": Key(None, "env", "AGENT_MAX_HISTORY", "optional cap on how many (assistant, observation) pairs the prompt carries; null = no cap, ctx_tokens alone decides"),
+         "ctx_stop_frac": Key(0.9, "env", "AGENT_CTX_STOP_FRAC", "force the answer once the observed prompt exceeds this fraction of ctx_window (>= 1 disables)"),
++        "max_searches": Key(None, "env", "AGENT_MAX_SEARCHES", "cap on `search` calls per episode, after which the answer is forced; document reads do not count (null = no cap)"),
+     },
+     "budgets": {   # tokens only — there are no character limits anywhere
+         "snippet_tokens": Key(32, "env", "SNIPPET_TOKENS", "query-biased snippet width shown per result (whitespace tokens)"),
+@@ -252,7 +253,7 @@ APPLIES: dict[str, set] = {
+     "model.seed": _MODEL_USERS, "model.seeds": _MODEL_USERS, "model.driver": _AGENTS, "model.tool_call_format": _AGENTS,
+     "model.reasoning_effort": _MODEL_USERS, "model.timeout_s": _MODEL_USERS, "model.retry_attempts": _MODEL_USERS,
+     "agent.max_steps": _AGENTS, "agent.forced_answer_tokens": _AGENTS, "agent.forced_answer_prefill": _AGENTS, "agent.forced_answer_nudge": _AGENTS, "agent.prompt_profile": _AGENTS, "agent.ctx_tokens": _AGENTS | _RAG,
+-    "agent.ctx_window": _AGENTS, "agent.ctx_stop_frac": _AGENTS,
++    "agent.ctx_window": _AGENTS, "agent.ctx_stop_frac": _AGENTS, "agent.max_searches": _AGENTS,
+     "budgets.snippet_tokens": _DOC_AGENTS - {"dci", "dedup_bm25", "dedup_dense", "iter_bm25", "iter_dense", "iter_reranked",
+                                              "iter_splade", "iter_colbert", "iter_diffretriever"},
+     "budgets.max_visit_tokens": _VISIT,
